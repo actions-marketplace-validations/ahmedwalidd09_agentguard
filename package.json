@@ -1,0 +1,25 @@
+{
+  "name": "agentguard-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AgentGuard (agentguard-ci) — deterministic, zero-upload security & supply-chain guardrail for MCP/AI-agent configs, GitHub Actions, and dependencies.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}
