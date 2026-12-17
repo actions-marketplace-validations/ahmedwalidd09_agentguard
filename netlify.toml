@@ -2,9 +2,8 @@
 # Allows zero-config GitHub repo import on Netlify Free (13+ / 16+ Commercial Tier).
 
 [build]
-  base = "apps/web"
-  command = "npm --prefix ../.. run build --workspace=@agentguard/core && npm run build"
-  publish = "dist"
+  command = "npm run build --workspace=@agentguard/core && npm run build --workspace=@agentguard/web"
+  publish = "apps/web/dist"
 
 [build.environment]
   NODE_VERSION = "22.15.0"
