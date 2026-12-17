@@ -56,5 +56,5 @@ outputs:
     description: 'Evaluated license status (free-public, valid, fail-open, invalid, missing)'
 
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'apps/action/dist/index.mjs'
