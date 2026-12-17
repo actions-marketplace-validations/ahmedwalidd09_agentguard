@@ -1,5 +1,5 @@
 name: 'AgentGuard Security & Supply-Chain Guard'
-description: '100% deterministic, zero-upload security guardrail for MCP/AI-agent configs, GitHub Actions workflows, secrets, and dependencies.'
+description: 'Deterministic, zero-upload security guardrail for MCP configs, GitHub Actions, secrets, and dependencies.'
 author: 'AgentGuard'
 
 branding:
