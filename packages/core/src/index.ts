@@ -1,5 +1,25 @@
 import { z } from 'zod';
+import {
+  ACTION_LOCK_RULES,
+  actionLockAnalyzer,
+  generatePinnedDiff,
+  type ActionShaLookup,
+  type PinnedActionReplacement,
+  type PinnedDiffResult,
+} from './analyzers/actionLock.js';
+import {
+  DEPS_AND_LICENSE_RULES,
+  depsAndLicenseAnalyzer,
+  extractPackageSpecs,
+  verifyDependenciesForSlopsquatting,
+  type PackageDependencySpec,
+  type PackageEcosystem,
+  type PackageExistenceResult,
+  type PackageRegistryVerifier,
+  type SlopsquattingCheckOptions,
+} from './analyzers/depsAndLicense.js';
 import { MCP_RULES, mcpConfigAnalyzer } from './analyzers/mcpConfig.js';
+import { SECRETS_RULES, secretsAndEnvAnalyzer } from './analyzers/secretsAndEnv.js';
 import {
   PolicyConfigSchema,
   ScanOptionsSchema,
@@ -19,7 +39,12 @@ import {
 
 export const CORE_VERSION = '0.1.0';
 
-export const DEFAULT_ANALYZERS: readonly Analyzer[] = [mcpConfigAnalyzer];
+export const DEFAULT_ANALYZERS: readonly Analyzer[] = [
+  mcpConfigAnalyzer,
+  actionLockAnalyzer,
+  secretsAndEnvAnalyzer,
+  depsAndLicenseAnalyzer,
+];
 
 export function getRegisteredRules(
   analyzers: readonly Analyzer[] = DEFAULT_ANALYZERS,
@@ -196,6 +221,26 @@ export function scanFiles(
 
 export * from './types.js';
 export { MCP_RULES, mcpConfigAnalyzer };
+export {
+  ACTION_LOCK_RULES,
+  actionLockAnalyzer,
+  generatePinnedDiff,
+  type ActionShaLookup,
+  type PinnedActionReplacement,
+  type PinnedDiffResult,
+};
+export { SECRETS_RULES, secretsAndEnvAnalyzer };
+export {
+  DEPS_AND_LICENSE_RULES,
+  depsAndLicenseAnalyzer,
+  extractPackageSpecs,
+  verifyDependenciesForSlopsquatting,
+  type PackageDependencySpec,
+  type PackageEcosystem,
+  type PackageExistenceResult,
+  type PackageRegistryVerifier,
+  type SlopsquattingCheckOptions,
+};
 export { formatJsonReport } from './reporters/json.js';
 export type { JsonReporterOptions } from './reporters/json.js';
 export { formatMarkdownReport } from './reporters/markdown.js';

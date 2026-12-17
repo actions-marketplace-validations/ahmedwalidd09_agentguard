@@ -31,7 +31,7 @@ function createSampleFindingsReport() {
 }
 
 describe('Core scanFiles runner, policy controls, and rule registry', () => {
-  it('registers all 5 MCP rules and looks them up by ID', () => {
+  it('registers all 12 core rules and looks them up by ID', () => {
     const rules = getRegisteredRules();
     expect(rules.map((r) => r.id)).toEqual([
       'AG-MCP-001',
@@ -39,8 +39,19 @@ describe('Core scanFiles runner, policy controls, and rule registry', () => {
       'AG-MCP-003',
       'AG-MCP-004',
       'AG-MCP-005',
+      'AG-GHA-001',
+      'AG-GHA-002',
+      'AG-GHA-003',
+      'AG-GHA-004',
+      'AG-SEC-001',
+      'AG-DEP-001',
+      'AG-LIC-001',
     ]);
     expect(getRuleById('AG-MCP-001')?.severity).toBe('critical');
+    expect(getRuleById('AG-GHA-002')?.severity).toBe('critical');
+    expect(getRuleById('AG-SEC-001')?.severity).toBe('critical');
+    expect(getRuleById('AG-DEP-001')?.severity).toBe('high');
+    expect(getRuleById('AG-LIC-001')?.severity).toBe('medium');
     expect(getRuleById('AG-NONEXISTENT-999')).toBeUndefined();
   });
 
