@@ -1,0 +1,19 @@
+{
+  "name": "@agentguard/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "100% client-side browser security playground and documentation site for AgentGuard.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@agentguard/core": "^0.1.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8"
+  }
+}

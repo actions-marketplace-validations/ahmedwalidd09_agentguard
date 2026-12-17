@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentGuard — Zero-Upload Browser Security Playground &amp; CLI</title>
+    <meta
+      name="description"
+      content="100% deterministic, zero-upload security and supply-chain guardrail for MCP configs, AI-agent rules, GitHub Actions workflows, secrets, and AI-generated dependencies."
+    />
+    <meta name="theme-color" content="#0D1117" />
+    <link rel="canonical" href="https://agentguard-ci.netlify.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AgentGuard" />
+    <meta property="og:title" content="AgentGuard — Zero-Upload Security Playground for MCP &amp; GitHub Actions" />
+    <meta
+      property="og:description"
+      content="Audit mcp.json, .cursorrules, AGENTS.md, GitHub Actions YAML, and package.json 100% locally in your browser. Zero uploads, zero LLM tokens, instant SARIF/Markdown export."
+    />
+    <meta property="og:url" content="https://agentguard-ci.netlify.app/" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="AgentGuard — Zero-Upload Security Playground" />
+    <meta
+      name="twitter:description"
+      content="100% client-side security scanner for MCP servers, agent rules, GitHub Actions SHA pinning, leaked secrets, and slopsquatting."
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "AgentGuard",
+        "alternateName": "agentguard-ci",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "SecurityApplication",
+        "operatingSystem": "Cross-platform",
+        "softwareVersion": "0.1.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://agentguard-ci.netlify.app/",
+        "downloadUrl": "https://www.npmjs.com/package/agentguard-ci",
+        "codeRepository": "https://github.com/ahmedwalidd09/agentguard",
+        "description": "100% deterministic, zero-upload security and supply-chain guardrail for MCP configs, AI-agent instructions, GitHub Actions workflows, committed secrets, and AI-generated dependencies.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free forever for local CLI usage, browser playground, and public GitHub repositories."
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#playground">Skip to security playground</a>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
