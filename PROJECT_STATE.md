@@ -1,7 +1,7 @@
 # Project State — AgentGuard (`agentguard-ci`)
 
 - **Project #2 Role:** Live-at-17 Open-Source CLI + GitHub Marketplace Action + Netlify Browser Playground → Recurring B2B `Polar.sh` Subscriptions (`$19–$49/mo`) on **March 1, 2027**
-- **Current Phase:** **LIVE BETA** — Chat 5 Complete → Ready for **Chat 6 (Unified P&L Bridge: Add Polar.sh Standard Webhooks to Project #1 `ledger-worker`)**
+- **Current Phase:** **100% READY FOR MARCH 1, 2027 MONETIZATION** — Chat 6 Complete (Unified P&L Bridge verified locally) → Next: **Chat 7 (`PROMPTS/07_march1_monetization.md`, March 1, 2027)**
 - **Workspace Path:** `C:\Users\moody\.gemini\antigravity\scratch\agentguard`
 - **npm Package (LIVE):** `agentguard-ci@1.0.0` — https://www.npmjs.com/package/agentguard-ci
 - **GitHub Public Repo (LIVE):** https://github.com/ahmedwalidd09/agentguard
@@ -19,8 +19,8 @@
 | **3** | `agentguard-ci` CLI, Bundled GitHub Action & Polar.sh License Gate | Fast (`Flash`) | Done (2026-12-17) | 49/49 passed (8 files) | Local |
 | **4** | Client-Side Browser Playground & Docs (`apps/web` for Netlify Free) | Fast (`Flash`) | Done (2026-12-17) | 55/55 passed (9 files) | Local |
 | **5** | **Pre-18 Live Beta Launch!** (Public GitHub Action + npm + Netlify `13+`) | Gemini 4 Neon | **LIVE BETA (2026-12-17)** | 55/55 passed (9 files) | **LIVE FREE (GitHub + Marketplace + npm + Netlify)** |
-| **6** | Unified P&L Bridge: Add Polar.sh Standard Webhooks to Project #1 `ledger-worker` | Gemini 4 Neon | Next | — | Local Wrangler |
-| **7** | **March 1, 2027 Monetization Day!** (Activate Polar.sh `$19/$49` + Live P&L) | Gemini 4 Neon | Scheduled (2027-03-01) | — | **LIVE PAID (Age 18!)** |
+| **6** | Unified P&L Bridge: Add Polar.sh Standard Webhooks to Project #1 `ledger-worker` | Gemini 4 Neon | **Done (2026-12-17)** | 73/73 passed (`halal-tool-factory`, 13 in `ledger-worker`) + 55/55 (`agentguard`) | Local Wrangler D1 + `/__scheduled` Verified |
+| **7** | **March 1, 2027 Monetization Day!** (Activate Polar.sh `$19/$49` + Live P&L) | Gemini 4 Neon | **Next — Scheduled (2027-03-01)** | — | **LIVE PAID (Age 18!)** |
 
 ## Session Log
 - **2026-12-14 (Chat 0):** 4-seat adversarial Council evaluated Tracks A–D, vetoed JetBrains (EU DSA home-address doxxing + 3x/yr breakage) and Figma (review jail + zero webhooks), verified 13+ legal live publishing on GitHub/GitHub Marketplace Actions/npm/Netlify, verified `agentguard-ci` available on npm, and scaffolded Project #2 Workspace Brain + all 7 Master Prompts.
@@ -34,3 +34,9 @@
   3. **npm (`agentguard-ci@1.0.0`):** https://www.npmjs.com/package/agentguard-ci (verified live via isolated `npx --yes agentguard-ci@latest --version` & `--help`)
   4. **Netlify Free Zero-Upload Playground:** https://agentguard-ci.netlify.app (`state: ready`, 6 files deployed, `Content-Security-Policy: connect-src 'none'` active, public access enabled)
   Verified `npm run typecheck` and `npm test` (55/55 passed across 9 suites). Ready for Chat 6 (`PROMPTS/06_ledger_polar_bridge.md`) with **Gemini 4 Neon**.
+- **2026-12-17 (Chat 6 — Unified P&L Bridge):** Upgraded Project #1's `$0` Cloudflare Worker (`halal-tool-factory/infra/ledger-worker`) so ONE unified Daily Telegram P&L Bot tracks BOTH Project #1 (5 Apify Actors) and Project #2 (`AgentGuard` Polar.sh B2B subscriptions) with 100% backwards compatibility across all 68 existing `halal-tool-factory` tests:
+  - Added constant-time Web Crypto Standard Webhooks verification (`webhook-id`, `webhook-timestamp`, `webhook-signature: v1,<base64>`, 5-minute replay window, `whsec_` Base64 secret decoding + key rotation + legacy `polar_whs_` support) in `infra/ledger-worker/src/crypto.ts`.
+  - Added `POST /webhooks/polar` handling `order.paid`, `subscription.created`, `subscription.revoked`, and `refund.created` with strict Zod validation and atomic `webhook-id` deduplication (`polar_webhook_events`) so retries never double-count revenue or double-subtract refunds.
+  - Extended D1 `schema.sql` with `polar_webhook_events`, `polar_orders`, `polar_subscriptions`, and the unified `revenue_ledger` SQL view alongside `usage_events` and `health_checks`.
+  - Upgraded `GET /summary` and the `00:00 UTC` Daily Telegram P&L Digest to report Total Daily Net USD (Today vs Yesterday), Project #1 (Apify Actors — est. net, runs, `5/5 passing` health), Project #2 (AgentGuard Polar.sh — exact settled sales, refunds, MRR, active subs), and Daily Opex (`$0.00`).
+  - Verified `halal-tool-factory` (`npm run typecheck`, `npm run build`, **73/73 tests** across 12 files including 13/13 in `ledger-worker`, `npm run check:quality` 5/5 pass, `npm run deploy:dry-run` DRY-RUN OK), local `wrangler d1 execute --local` + `wrangler dev --local` `/webhooks/polar` + `/__scheduled` smoke test, and `agentguard` (`npm run typecheck`, **55/55 tests** across 9 files). Pushed to `halal-tool-factory` `main`. **100% Ready for March 1, 2027 (Chat 7 — `PROMPTS/07_march1_monetization.md`)**!
