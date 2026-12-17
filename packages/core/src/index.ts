@@ -245,6 +245,27 @@ export { formatJsonReport } from './reporters/json.js';
 export type { JsonReporterOptions } from './reporters/json.js';
 export { formatMarkdownReport } from './reporters/markdown.js';
 export type { MarkdownReporterOptions } from './reporters/markdown.js';
-export { buildSarifLog, formatSarifReport } from './reporters/sarif.js';
+export { formatSarifReport, buildSarifLog } from './reporters/sarif.js';
 export type { SarifLevel, SarifLog, SarifResult, SarifRuleDescriptor } from './reporters/sarif.js';
 export { parseJsonWithLocations } from './utils/jsonLoc.js';
+export {
+  AGENTGUARD_UPGRADE_URL,
+  DEFAULT_POLAR_ORGANIZATION_ID,
+  POLAR_LICENSE_VALIDATE_URL,
+  LicenseTierSchema,
+  LicenseValidationStatusSchema,
+  ProFeatureSchema,
+  RepoVisibilitySchema,
+  hasProFeature,
+  validateLicenseKey,
+  type FetchLike,
+  type FetchResponseLike,
+  type LicenseCheckResult,
+  type LicenseEntitlements,
+  type LicenseTier,
+  type LicenseValidationStatus,
+  type PolarLicenseApiResponse,
+  type ProFeature,
+  type RepoVisibility,
+  type ValidateLicenseOptions,
+} from './license.js';

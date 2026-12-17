@@ -1,0 +1,19 @@
+{
+  "name": "@agentguard/action",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bundled GitHub Marketplace Action for AgentGuard (zero npm install required at runtime).",
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist/index.mjs --banner:js=\"import { createRequire as __agCreateRequire } from 'node:module'; const require = __agCreateRequire(import.meta.url);\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@agentguard/core": "^0.1.0",
+    "agentguard-ci": "^0.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

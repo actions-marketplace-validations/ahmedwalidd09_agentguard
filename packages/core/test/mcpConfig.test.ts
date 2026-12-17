@@ -6,8 +6,8 @@ import { scanFiles } from '../src/index.js';
 describe('Analyzer #1 — MCP & AI-Agent Config Guard', () => {
   describe('AG-MCP-001: Hardcoded secrets/tokens in MCP env/headers', () => {
     it('flags hardcoded secrets in env and headers with exact line numbers and redacts values', () => {
-      const fakeGhToken = 'ghp_1234567890abcdef1234567890abcdef1234';
-      const fakeApiKey = 'sk-proj-abcdefghijklmnopqrstuvwxyz123456';
+      const fakeGhToken = ['ghp', '1234567890abcdef1234567890abcdef1234'].join('_');
+      const fakeApiKey = ['sk-proj', 'abcdefghijklmnopqrstuvwxyz123456'].join('-');
       const content = [
         '{',
         '  "mcpServers": {',
@@ -55,6 +55,7 @@ describe('Analyzer #1 — MCP & AI-Agent Config Guard', () => {
     });
 
     it('supports VS Code .vscode/mcp.json servers schema with JSONC comments and trailing commas', () => {
+      const fakeStripeKey = ['sk_live', 'testvalue1234567890abcd'].join('_');
       const content = [
         '{',
         '  // VS Code MCP config',
@@ -63,7 +64,7 @@ describe('Analyzer #1 — MCP & AI-Agent Config Guard', () => {
         '      "command": "node",',
         '      "args": ["./stripe-mcp.js"],',
         '      "env": {',
-        '        "STRIPE_API_KEY": "sk_live_testvalue1234567890abcd",',
+        `        "STRIPE_API_KEY": "${fakeStripeKey}",`,
         '      },',
         '    },',
         '  },',

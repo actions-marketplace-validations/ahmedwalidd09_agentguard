@@ -1,0 +1,42 @@
+{
+  "name": "agentguard-ci",
+  "version": "0.1.0",
+  "description": "Zero-upload deterministic security & supply-chain guardrail for AI-agent/MCP configs, GitHub Actions workflows, and AI-generated dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "agentguard-ci": "./dist/cli.js",
+    "agentguard": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "security",
+    "mcp",
+    "ai-agent",
+    "github-actions",
+    "supply-chain",
+    "slopsquatting",
+    "sarif",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@agentguard/core": "^0.1.0"
+  }
+}

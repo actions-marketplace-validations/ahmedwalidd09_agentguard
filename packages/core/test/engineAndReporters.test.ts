@@ -13,6 +13,7 @@ import {
 } from '../src/index.js';
 
 function createSampleFindingsReport() {
+  const sampleToken = ['ghp', '1234567890abcdef1234567890abcdef1234'].join('_');
   const mcpJson = [
     '{',
     '  "mcpServers": {',
@@ -20,7 +21,7 @@ function createSampleFindingsReport() {
     '      "command": "npx",',
     '      "args": ["-y", "unpinned-mcp", "/"],',
     '      "env": {',
-    '        "API_TOKEN": "ghp_1234567890abcdef1234567890abcdef1234"',
+    `        "API_TOKEN": "${sampleToken}"`,
     '      }',
     '    }',
     '  }',

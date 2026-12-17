@@ -1,0 +1,60 @@
+name: 'AgentGuard Security & Supply-Chain Guard'
+description: '100% deterministic, zero-upload security guardrail for MCP/AI-agent configs, GitHub Actions workflows, secrets, and dependencies.'
+author: 'AgentGuard'
+
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  path:
+    description: 'Directory to scan relative to repository root'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Minimum severity to fail CI (critical | high | medium | low)'
+    required: false
+    default: 'high'
+  config:
+    description: 'Optional path to .agentguard.json policy file'
+    required: false
+  verify-registry:
+    description: 'Verify npm/PyPI package existence (package names only, zero code uploaded)'
+    required: false
+    default: 'false'
+  comment-on-pr:
+    description: 'Post or update a single sticky PR comment with scan results'
+    required: false
+    default: 'true'
+  sarif-file:
+    description: 'Optional path to write SARIF 2.1.0 output (unlocked via AGENTGUARD_LICENSE_KEY)'
+    required: false
+  license-key:
+    description: 'Optional Polar.sh Pro license key (or set AGENTGUARD_LICENSE_KEY env var)'
+    required: false
+  github-token:
+    description: 'GitHub token for posting sticky PR comments'
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  passed:
+    description: 'Whether the scan passed the configured fail-on severity threshold (true/false)'
+  total-findings:
+    description: 'Total number of security findings'
+  critical-count:
+    description: 'Number of critical findings'
+  high-count:
+    description: 'Number of high findings'
+  medium-count:
+    description: 'Number of medium findings'
+  low-count:
+    description: 'Number of low findings'
+  sarif-file:
+    description: 'Path to generated SARIF report file, if created'
+  license-status:
+    description: 'Evaluated license status (free-public, valid, fail-open, invalid, missing)'
+
+runs:
+  using: 'node20'
+  main: 'apps/action/dist/index.mjs'

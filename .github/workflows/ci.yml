@@ -34,3 +34,6 @@ jobs:
 
       - name: Run unit tests
         run: npm test
+
+      - name: Dogfood AgentGuard security scan on this repository
+        run: node packages/cli/dist/cli.js scan . --fail-on high
