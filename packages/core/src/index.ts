@@ -37,7 +37,7 @@ import {
   type VirtualFile,
 } from './types.js';
 
-export const CORE_VERSION = '0.1.0';
+export const CORE_VERSION = '1.0.0';
 
 export const DEFAULT_ANALYZERS: readonly Analyzer[] = [
   mcpConfigAnalyzer,

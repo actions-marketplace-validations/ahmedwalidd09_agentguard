@@ -15,7 +15,7 @@ import {
   type JsonStringNode,
 } from '../utils/jsonLoc.js';
 
-const HELP_BASE = 'https://github.com/agentguard-ci/agentguard#';
+const HELP_BASE = 'https://github.com/ahmedwalidd09/agentguard#';
 
 export const MCP_RULES: readonly RuleDefinition[] = [
   {

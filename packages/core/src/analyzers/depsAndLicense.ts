@@ -13,7 +13,7 @@ import {
   type JsonObjectNode,
 } from '../utils/jsonLoc.js';
 
-const HELP_BASE = 'https://github.com/agentguard-ci/agentguard#';
+const HELP_BASE = 'https://github.com/ahmedwalidd09/agentguard#';
 
 export const DEPS_AND_LICENSE_RULES: readonly RuleDefinition[] = [
   {
@@ -31,7 +31,7 @@ export const DEPS_AND_LICENSE_RULES: readonly RuleDefinition[] = [
     id: 'AG-LIC-001',
     title: 'Disallowed copyleft license detected',
     description:
-      'Package manifest or lockfile declares a dependency under a disallowed copyleft license (e.g. GPL, AGPL, SSPL, LGPL).',
+      'Package manifest or lockfile declares a dependency under a disallowed strong copyleft license (GPL, AGPL, SSPL by default; LGPL optional via policy).',
     severity: 'medium',
     category: 'license',
     remediation:

@@ -183,7 +183,7 @@ export function buildSarifLog(
           driver: {
             name: 'AgentGuard',
             version: report.tool.version,
-            informationUri: 'https://github.com/agentguard-ci/agentguard',
+            informationUri: 'https://github.com/ahmedwalidd09/agentguard',
             rules: Array.from(ruleMap.values()),
           },
         },

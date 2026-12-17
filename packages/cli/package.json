@@ -1,8 +1,18 @@
 {
   "name": "agentguard-ci",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Zero-upload deterministic security & supply-chain guardrail for AI-agent/MCP configs, GitHub Actions workflows, and AI-generated dependencies.",
   "license": "MIT",
+  "author": "Ahmed Walid <https://github.com/ahmedwalidd09>",
+  "homepage": "https://agentguard-ci.netlify.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmedwalidd09/agentguard.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/ahmedwalidd09/agentguard/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -17,26 +27,31 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "keywords": [
     "security",
     "mcp",
+    "model-context-protocol",
     "ai-agent",
     "github-actions",
     "supply-chain",
     "slopsquatting",
     "sarif",
+    "devsecops",
     "cli"
   ],
   "engines": {
-    "node": ">=22.15.0"
+    "node": ">=20.0.0"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "node -e \"import('node:fs').then(fs=>fs.rmSync('dist',{recursive:true,force:true}))\" && tsc -p tsconfig.build.json --emitDeclarationOnly && esbuild src/index.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist/index.js --banner:js=\"import { createRequire as __agCliCreateRequire } from 'node:module'; const require = __agCliCreateRequire(import.meta.url);\" && esbuild src/cli.ts --platform=node --target=node20 --format=esm --outfile=dist/cli.js",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
-  "dependencies": {
-    "@agentguard/core": "^0.1.0"
+  "devDependencies": {
+    "@agentguard/core": "^1.0.0",
+    "esbuild": "^0.28.2"
   }
 }

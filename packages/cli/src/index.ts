@@ -63,7 +63,7 @@ const VALID_FORMATS = new Set<string>(['text', 'json', 'markdown', 'sarif']);
 
 function printUsage(): string {
   return [
-    'AgentGuard (agentguard-ci) â€” Deterministic zero-upload security guardrail',
+    'AgentGuard (agentguard-ci) — Deterministic zero-upload security guardrail',
     '',
     'Usage:',
     '  agentguard-ci scan [dir] [options]    Scan repository for MCP, GitHub Actions, secrets & dependency risks',
@@ -362,7 +362,7 @@ export function formatTextReport(report: ScanReport, useColor = false): string {
     : `${c.red}${c.bold}FAILED${c.reset}`;
 
   lines.push(
-    `AgentGuard v${report.tool.version} â€” ${status} (${report.summary.filesScanned} file(s) scanned in ${report.durationMs}ms)`,
+    `AgentGuard v${report.tool.version} — ${status} (${report.summary.filesScanned} file(s) scanned in ${report.durationMs}ms)`,
   );
   lines.push(
     `Summary: ${report.summary.total} finding(s) [${report.summary.critical} critical, ${report.summary.high} high, ${report.summary.medium} medium, ${report.summary.low} low]`,
@@ -377,7 +377,7 @@ export function formatTextReport(report: ScanReport, useColor = false): string {
   for (const f of report.findings) {
     const loc = f.column !== undefined ? `${f.file}:${f.line}:${f.column}` : `${f.file}:${f.line}`;
     lines.push(
-      `${sevColor(f.severity)}[${f.severity.toUpperCase()}]${c.reset} ${c.bold}${f.ruleId}${c.reset} ${loc} â€” ${f.title}`,
+      `${sevColor(f.severity)}[${f.severity.toUpperCase()}]${c.reset} ${c.bold}${f.ruleId}${c.reset} ${loc} — ${f.title}`,
     );
     lines.push(`  Issue: ${f.message}`);
     lines.push(`  Fix:   ${f.suggestion}`);
@@ -457,7 +457,7 @@ export async function runCli(argv: readonly string[], io: CliIo = {}): Promise<n
       disabledRules: [],
       severityOverrides: {},
       trustedActions: [],
-      disallowedLicenses: ['GPL', 'AGPL', 'SSPL', 'LGPL'],
+      disallowedLicenses: ['GPL', 'AGPL', 'SSPL'],
       allowedRemoteHosts: [],
       ignorePaths: [],
     };

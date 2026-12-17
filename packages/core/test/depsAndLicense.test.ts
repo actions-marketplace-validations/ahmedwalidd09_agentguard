@@ -167,7 +167,7 @@ describe('Analyzer #3b — Dependencies, Slopsquatting & Copyleft License Guard'
   });
 
   describe('AG-LIC-001: Copyleft license drift', () => {
-    it('flags GPL, AGPL, SSPL, and LGPL in package.json and package-lock.json with configurable policy', () => {
+    it('flags strong copyleft (GPL, AGPL, SSPL) by default while allowing LGPL unless configured in policy', () => {
       const pkgJson = JSON.stringify(
         {
           name: 'my-service',
@@ -213,26 +213,27 @@ describe('Analyzer #3b — Dependencies, Slopsquatting & Copyleft License Guard'
         { path: 'package-lock.json', content: lockJson },
       ]);
       const licFindings = defaultReport.findings.filter((f) => f.ruleId === 'AG-LIC-001');
-      // 1 from package.json + 3 from lockfile (root '' skipped because sibling package.json exists)
-      expect(licFindings).toHaveLength(4);
+      // 1 from package.json + 2 strong copyleft from lockfile (LGPL allowed by default; root '' skipped)
+      expect(licFindings).toHaveLength(3);
       expect(licFindings.every((f) => f.severity === 'medium')).toBe(true);
       expect(licFindings.some((f) => f.message.includes('mit-lib'))).toBe(false);
+      expect(licFindings.some((f) => f.message.includes('lgpl-lib'))).toBe(false);
 
-      // Configurable policy: allow LGPL by excluding it from disallowedLicenses
-      const customReport = scanFiles(
+      // Configurable policy: strictly disallow LGPL as well when requested
+      const strictReport = scanFiles(
         [
           { path: 'package.json', content: pkgJson },
           { path: 'package-lock.json', content: lockJson },
         ],
         {
           policy: {
-            disallowedLicenses: ['GPL', 'AGPL', 'SSPL'],
+            disallowedLicenses: ['GPL', 'AGPL', 'SSPL', 'LGPL'],
           },
         },
       );
-      const customLic = customReport.findings.filter((f) => f.ruleId === 'AG-LIC-001');
-      expect(customLic).toHaveLength(3);
-      expect(customLic.some((f) => f.message.includes('lgpl-lib'))).toBe(false);
+      const strictLic = strictReport.findings.filter((f) => f.ruleId === 'AG-LIC-001');
+      expect(strictLic).toHaveLength(4);
+      expect(strictLic.some((f) => f.message.includes('lgpl-lib'))).toBe(true);
     });
 
     it('produces zero findings on this repository package.json and package-lock.json', () => {

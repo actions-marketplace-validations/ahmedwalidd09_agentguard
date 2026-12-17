@@ -1,6 +1,6 @@
 {
   "name": "@agentguard/action",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Bundled GitHub Marketplace Action for AgentGuard (zero npm install required at runtime).",
   "type": "module",
@@ -10,8 +10,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@agentguard/core": "^0.1.0",
-    "agentguard-ci": "^0.1.0"
+    "@agentguard/core": "^1.0.0",
+    "agentguard-ci": "^1.0.0"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"

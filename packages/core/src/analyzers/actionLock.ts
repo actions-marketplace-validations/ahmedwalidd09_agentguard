@@ -18,7 +18,7 @@ import type {
 } from '../types.js';
 import { normalizeFilePath } from '../types.js';
 
-const HELP_BASE = 'https://github.com/agentguard-ci/agentguard#';
+const HELP_BASE = 'https://github.com/ahmedwalidd09/agentguard#';
 const SHA40_RE = /^[0-9a-f]{40}$/i;
 const SECRET_INTERP_RE =
   /\$\{\{\s*secrets(?:\.([A-Za-z0-9_]+)|\[['"]([^'"]+)['"]\])\s*\}\}/g;

@@ -14,7 +14,7 @@ export const DEFAULT_POLAR_ORGANIZATION_ID = '00000000-0000-0000-0000-0000000000
 /**
  * Upgrade / Pro licensing URL placeholder (live billing activates March 1, 2027).
  */
-export const AGENTGUARD_UPGRADE_URL = 'https://github.com/agentguard-ci/agentguard#pro-licensing';
+export const AGENTGUARD_UPGRADE_URL = 'https://github.com/ahmedwalidd09/agentguard#pro-licensing';
 
 export const LicenseTierSchema = z.enum(['free', 'pro']);
 export type LicenseTier = z.infer<typeof LicenseTierSchema>;

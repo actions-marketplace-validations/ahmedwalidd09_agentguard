@@ -79,7 +79,7 @@ export function formatMarkdownReport(
   lines.push('');
   lines.push('---');
   lines.push(
-    `Checked by [AgentGuard](https://github.com/agentguard-ci/agentguard) (v${report.tool.version}) — 100% deterministic, zero-upload security guardrail.`,
+    `Checked by [AgentGuard](https://github.com/ahmedwalidd09/agentguard) (v${report.tool.version}) — 100% deterministic, zero-upload security guardrail.`,
   );
 
   return lines.join('\n');

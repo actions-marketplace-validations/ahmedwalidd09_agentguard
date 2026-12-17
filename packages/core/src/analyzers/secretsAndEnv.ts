@@ -7,7 +7,7 @@ import type {
 } from '../types.js';
 import { normalizeFilePath } from '../types.js';
 
-const HELP_BASE = 'https://github.com/agentguard-ci/agentguard#';
+const HELP_BASE = 'https://github.com/ahmedwalidd09/agentguard#';
 
 export const SECRETS_RULES: readonly RuleDefinition[] = [
   {

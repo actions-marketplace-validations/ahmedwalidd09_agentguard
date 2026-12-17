@@ -1,0 +1,39 @@
+# Root Netlify configuration for AgentGuard Browser Playground & Docs (apps/web)
+# Allows zero-config GitHub repo import on Netlify Free (13+ / 16+ Commercial Tier).
+
+[build]
+  base = "apps/web"
+  command = "npm --prefix ../.. run build --workspace=@agentguard/core && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22.15.0"
+
+# Strict zero-exfiltration security headers:
+# connect-src 'none' enforces at the browser layer that zero bytes leave the client.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Future Custom Domain 301 Redirect (uncomment when custom domain is attached):
+# [[redirects]]
+#   from = "https://agentguard-ci.netlify.app/*"
+#   to = "https://agentguard.dev/:splat"
+#   status = 301
+#   force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

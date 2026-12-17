@@ -1,6 +1,6 @@
 {
   "name": "@agentguard/web",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "100% client-side browser security playground and documentation site for AgentGuard.",
   "type": "module",
@@ -11,7 +11,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@agentguard/core": "^0.1.0"
+    "@agentguard/core": "^1.0.0"
   },
   "devDependencies": {
     "vite": "^7.3.8"

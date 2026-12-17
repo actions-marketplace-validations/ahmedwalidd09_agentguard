@@ -64,7 +64,7 @@ export const PolicyConfigSchema = z.object({
   severityOverrides: z.record(z.string(), SeveritySchema).default({}),
   failOn: SeveritySchema.default('high'),
   trustedActions: z.array(z.string()).default([]),
-  disallowedLicenses: z.array(z.string()).default(['GPL', 'AGPL', 'SSPL', 'LGPL']),
+  disallowedLicenses: z.array(z.string()).default(['GPL', 'AGPL', 'SSPL']),
   allowedRemoteHosts: z.array(z.string()).default([]),
   ignorePaths: z.array(z.string()).default([]),
 });
