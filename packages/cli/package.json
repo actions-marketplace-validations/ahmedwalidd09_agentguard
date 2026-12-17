@@ -17,8 +17,8 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "agentguard-ci": "./dist/cli.js",
-    "agentguard": "./dist/cli.js"
+    "agentguard-ci": "dist/cli.js",
+    "agentguard": "dist/cli.js"
   },
   "exports": {
     ".": {
